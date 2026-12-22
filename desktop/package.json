@@ -29,6 +29,7 @@
       "main.cjs",
       "preload.cjs",
       "ia-main.cjs",
+      "navegacion.cjs",
       "package.json",
       "build/icon.png",
       "renderer/**",

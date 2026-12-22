@@ -12,8 +12,10 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { pathToFileURL } = require("node:url");
 const { cliente } = require("./ia-main.cjs");
+const { esPaginaDeLaApp } = require("./navegacion.cjs");
 
 const RENDERER = path.join(__dirname, "renderer");
+const INDICE = path.join(RENDERER, "app", "index.html");
 const ARCHIVO = () => path.join(app.getPath("userData"), "mvmd.json");
 const CLAVES_PERMITIDAS = new Set(["estado", "iaActivo"]);
 const clavesEnMemoria = new Map();
@@ -99,9 +101,9 @@ function crearVentana() {
     return { action: "deny" };
   });
   ventana.webContents.on("will-navigate", (e, url) => {
-    if (!url.startsWith("file://")) e.preventDefault();
+    if (!esPaginaDeLaApp(url, INDICE)) e.preventDefault();
   });
-  ventana.loadFile(path.join(RENDERER, "app", "index.html"));
+  ventana.loadFile(INDICE);
 }
 
 // ── IPC ──────────────────────────────────────────────────────────────────
